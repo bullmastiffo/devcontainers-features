@@ -1,0 +1,11 @@
+{
+    "default": {
+        "build": {
+            "dockerfile": "Dockerfile"
+        },
+        "features": {
+            "azurelinux-docker-outside-of-docker": {}
+        },
+        "containerUser": "vscode"
+    }
+}

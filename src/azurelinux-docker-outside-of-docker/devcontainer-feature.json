@@ -1,0 +1,47 @@
+{
+    "id": "azurelinux-docker-outside-of-docker",
+    "version": "1.0.0",
+    "name": "Azure linux Docker (docker-outside-of-docker)",
+    "documentationURL": "https://github.com/bullmastiffo/devcontainers-features/tree/main/src/azurelinux-docker-outside-of-docker",
+    "description": "Re-use the host docker socket, adding the Docker CLI to a container for Azure Linux based images. Based on https://github.com/devcontainers/features/blob/main/src/docker-outside-of-docker/install.sh ",
+    "options": {
+        "installDockerBuildx": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install Docker Buildx"
+        },
+        "installDockerCompose": {
+            "type": "boolean",
+            "default": true,
+            "description": "Install Docker Compose."
+        }
+    },
+    "entrypoint": "/usr/local/share/docker-init.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-azuretools.vscode-containers"
+            ],
+            "settings": {
+                "github.copilot.chat.codeGeneration.instructions": [
+                    {
+                        "text": "This dev container includes the Docker CLI (`docker`) pre-installed and available on the `PATH` for running and managing containers using the Docker daemon on the host machine."
+                    }
+                ]
+            }
+        }
+    },
+    "mounts": [
+        {
+            "source": "/var/run/docker.sock",
+            "target": "/var/run/docker-host.sock",
+            "type": "bind"
+        }
+    ],
+    "securityOpt": [
+        "label=disable"
+    ],
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils"
+    ]
+}
