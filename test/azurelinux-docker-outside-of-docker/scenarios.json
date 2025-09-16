@@ -7,5 +7,23 @@
             "azurelinux-docker-outside-of-docker": {}
         },
         "containerUser": "vscode"
+    },
+    "root_user": {
+        "image": "mcr.microsoft.com/azurelinux/base/core:3.0",
+        "features": {
+            "azurelinux-docker-outside-of-docker": {}
+        },
+        "containerUser": "root"
+    },
+    "user_with_socat": {
+        "initializeCommand": "echo \"HOST_DOCKER_GID=$(stat -c '%g' /var/run/docker.sock)\" > .env && source .env",
+        "build": {
+            "dockerfile": "Dockerfile",
+            "args": { "EXT_DOCKER_GID": "${localEnv:HOST_DOCKER_GID:$(stat -c '%g' /var/run/docker.sock)}" }
+        },
+        "features": {
+            "azurelinux-docker-outside-of-docker": {}
+        },
+        "containerUser": "vscode"
     }
 }
