@@ -41,7 +41,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 # Check if shadow-utils (which provides groupadd and usermod) is installed
-check_packages shadow-utils awk
+check_packages shadow-utils awk sudo
 
 if [ "${USERNAME}" = "auto" ] || [ "${USERNAME}" = "automatic" ]; then
     USERNAME=""
